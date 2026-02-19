@@ -1,0 +1,32 @@
+// Prisma schema for User and Artwork
+
+// Prisma schema for User and Artwork
+
+generator client {
+    provider = "prisma-client-js"
+}
+
+datasource db {
+    provider = "postgresql"
+    url      = env("DATABASE_URL")
+}
+
+model User {
+    id       String    @id @default(uuid())
+    name     String
+    email    String    @unique
+    password String
+    role     String // ARTIST or BUYER
+    artworks Artwork[]
+}
+
+model Artwork {
+    id          String   @id @default(uuid())
+    title       String
+    description String
+    price       Float
+    imageUrl    String
+    artistId    String
+    artist      User     @relation(fields: [artistId], references: [id])
+    createdAt   DateTime @default(now())
+}
