@@ -52,7 +52,7 @@ export default function AddUser() {
       console.log("[AddUser] User added successfully:", newUser);
 
       // Revalidate cache to sync with server
-      await mutate("/api/users");
+      await mutate(undefined, true);
 
       // Clear form
       setName("");
@@ -62,7 +62,7 @@ export default function AddUser() {
       alert("Failed to add user. Please try again.");
 
       // Revalidate to rollback optimistic update
-      await mutate("/api/users");
+      await mutate(undefined, true);
     } finally {
       setIsLoading(false);
     }
